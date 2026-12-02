@@ -6,6 +6,7 @@ const T = {
     charge: 'Chargement…', aideVue: 'Glisser : tourner · deux doigts, ou clic puis molette : zoom',
     trajet: 'Trajet du drone', tourne: 'Rotation', ecran: 'Plein écran',
     points: 'points', photos: 'photos placées', videos: 'vidéos du drone',
+    titreVideos: 'Les vidéos qui ont servi au scan', videosTexte: "Le drone a tourné autour de la maison. L'ordinateur a pris des images dans ces vidéos pour reconstruire la 3D.",
     rendusTexte: 'La maison de Claude et Patricia, vue sous plusieurs angles dans le scan 3D.',
     pied: 'Fait par Luca, décembre 2026',
   },
@@ -15,11 +16,17 @@ const T = {
     charge: 'Caricamento…', aideVue: 'Trascinare: girare · due dita, o clic e rotellina: zoom',
     trajet: 'Percorso del drone', tourne: 'Rotazione', ecran: 'Schermo intero',
     points: 'punti', photos: 'foto posizionate', videos: 'video del drone',
+    titreVideos: 'I video usati per la scansione', videosTexte: 'Il drone ha girato intorno alla casa. Il computer ha preso delle immagini da questi video per ricostruire il 3D.',
     rendusTexte: 'La casa di Claude e Patricia, vista da più angolazioni nella scansione 3D.',
     pied: 'Fatto da Luca, dicembre 2026',
   },
 };
 
+const VIDEOS = [
+  { src: 'vol-1', fr: 'Vol 1 · 4 min', it: 'Volo 1 · 4 min' },
+  { src: 'vol-2', fr: 'Vol 2 · 1 min', it: 'Volo 2 · 1 min' },
+  { src: 'vol-3', fr: 'Vol 3 · 50 s', it: 'Volo 3 · 50 s' },
+];
 const RENDUS = [
   { src: 'maison-trois-quarts.jpg', fr: 'La maison et le jardin', it: 'La casa e il giardino' },
   { src: 'maison-terrasse.jpg', fr: 'Les toits et la terrasse', it: 'I tetti e la terrazza' },
@@ -49,6 +56,13 @@ function appliquer() {
   document.querySelectorAll('[data-t]').forEach((el) => { el.textContent = T[langue][el.dataset.t]; });
   document.querySelectorAll('[data-l]').forEach((b) => b.classList.toggle('on', b.dataset.l === langue));
   galerie('gRendus', RENDUS);
+  const gv = document.getElementById('gVideos');
+  if (!gv.children.length) for (const v of VIDEOS) {
+    const f = document.createElement('figure'); f.className = 'video';
+    f.innerHTML = `<video controls playsinline preload="none" poster="videos/${v.src}.jpg" src="videos/${v.src}.mp4"></video><figcaption></figcaption>`;
+    gv.append(f);
+  }
+  [...gv.children].forEach((f, k) => (f.querySelector('figcaption').textContent = VIDEOS[k][langue]));
 }
 document.querySelectorAll('[data-l]').forEach((b) => (b.onclick = () => { langue = b.dataset.l; localStorage.setItem('langue', langue); appliquer(); }));
 

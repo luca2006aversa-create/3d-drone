@@ -45,3 +45,6 @@ footer { color: var(--gris); text-align: center; padding: 40px 24px; font-size: 
 #boite p { color: var(--gris); }
 @media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 2rem; } header { padding-top: 24px; } .scene { height: 60vh; } }
 h3{font-size:1.25rem;margin:8px 0 4px}
+figure.video { cursor: default; }
+figure.video video { display: block; border: 0; border-radius: 0; aspect-ratio: 16/9; }
+#gVideos { margin-bottom: 8px; }
