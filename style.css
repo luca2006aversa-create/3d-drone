@@ -1,0 +1,46 @@
+/* Charte sombre : noir, blanc, une touche d'orange. Police Inter Tight (locale). */
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url(polices/inter-tight-latin-ext.woff2) format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+1EF2-1EFF, U+20A0-20AB, U+20AD-20C4, U+2C60-2C7F, U+A720-A7FF; }
+@font-face { font-family: 'Inter Tight'; font-weight: 100 900; font-display: swap; src: url(polices/inter-tight-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+2000-206F, U+20AC, U+2122, U+2212, U+FEFF, U+FFFD; }
+:root { --noir:#000; --surface:#0e0e0e; --surface2:#171717; --ligne:#2a2a2a; --blanc:#fff; --gris:#8c8c8c; --orange:#ff5a1f; --r:12px; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--noir); color: var(--blanc); font-family: 'Inter Tight', system-ui, sans-serif; font-size: 18px; line-height: 1.5; }
+header { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 40px 24px 8px; max-width: 1100px; margin: auto; }
+h1 { font-size: 2.6rem; margin: 0; letter-spacing: -.02em; }
+.sous { color: var(--gris); margin: 4px 0 0; font-size: 1.1rem; }
+button { background: var(--surface2); color: var(--blanc); border: 1px solid var(--ligne); border-radius: 10px; padding: 8px 14px; font: inherit; font-size: .95rem; cursor: pointer; }
+button:hover { border-color: var(--orange); }
+button.on { border-color: var(--orange); color: var(--orange); }
+.langues { display: flex; gap: 6px; }
+nav { position: sticky; top: 0; z-index: 5; display: flex; gap: 8px; padding: 12px 24px; max-width: 1100px; margin: auto; background: var(--noir); }
+nav a { color: var(--blanc); text-decoration: none; border: 1px solid var(--ligne); border-radius: 999px; padding: 6px 16px; font-size: .95rem; }
+nav a:hover { border-color: var(--orange); color: var(--orange); }
+main { max-width: 1100px; margin: auto; padding: 0 24px; }
+section { padding: 32px 0 24px; border-bottom: 1px solid var(--ligne); }
+h2 { font-size: 1.7rem; margin: 0 0 6px; }
+.texte { color: var(--gris); margin: 0 0 18px; max-width: 640px; }
+.scene { position: relative; height: 68vh; min-height: 360px; border-radius: var(--r); overflow: hidden; background: #0b0b0c; border: 1px solid var(--ligne); }
+.scene:fullscreen { border-radius: 0; height: 100%; }
+#vue3d { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.charge { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gris); }
+.aideVue { position: absolute; left: 14px; top: 12px; color: var(--gris); font-size: .85rem; pointer-events: none; }
+.boutons { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
+.boutons button { background: rgba(14,14,14,.85); }
+.jauges { display: flex; gap: 32px; margin-top: 16px; flex-wrap: wrap; }
+.jauges b { display: block; font-size: 1.8rem; color: var(--orange); font-weight: 600; }
+.jauges span { color: var(--gris); font-size: .9rem; }
+.grille { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.grille.hautes { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); margin-top: 16px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--ligne); border-radius: var(--r); overflow: hidden; cursor: zoom-in; }
+figure img { display: block; width: 100%; aspect-ratio: 16/10; object-fit: cover; }
+.hautes figure img { aspect-ratio: 9/14; }
+figcaption { padding: 10px 14px; font-size: .95rem; }
+video { width: 100%; border-radius: var(--r); border: 1px solid var(--ligne); background: #000; }
+footer { color: var(--gris); text-align: center; padding: 40px 24px; font-size: .9rem; }
+#boite { position: fixed; inset: 0; z-index: 10; background: rgba(0,0,0,.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 20px; cursor: zoom-out; }
+#boite[hidden] { display: none; }
+#boite img { max-width: 100%; max-height: 86vh; border-radius: 8px; }
+#boite p { color: var(--gris); }
+@media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 2rem; } header { padding-top: 24px; } .scene { height: 60vh; } }
