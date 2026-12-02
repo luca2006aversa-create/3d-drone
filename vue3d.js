@@ -34,7 +34,11 @@ async function charger() {
   const g = new THREE.BufferGeometry();
   g.setAttribute('position', new THREE.BufferAttribute(ply.pos, 3));
   g.setAttribute('color', new THREE.BufferAttribute(ply.col, 3));
-  scene.add(new THREE.Points(g, new THREE.PointsMaterial({ size: 0.16, vertexColors: true })));
+  // taille des points : curseur logarithmique, de 2 mm à 50 cm
+  const tPts = document.getElementById('tPts'), tailleP = () => 0.002 * Math.pow(250, +tPts.value / 100);
+  const nuage = new THREE.Points(g, new THREE.PointsMaterial({ size: tailleP(), vertexColors: true }));
+  tPts.oninput = () => { nuage.material.size = tailleP(); };
+  scene.add(nuage);
   const med = (k) => { const a = []; for (let i = k; i < ply.pos.length; i += 3) a.push(ply.pos[i]); a.sort((u, v) => u - v); return a[a.length >> 1]; };
   cible.set(med(0), med(1), med(2));
   document.getElementById('nPts').textContent = ply.n.toLocaleString('fr-FR');

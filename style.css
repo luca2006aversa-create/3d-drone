@@ -28,6 +28,8 @@ h2 { font-size: 1.7rem; margin: 0 0 6px; }
 .aideVue { position: absolute; left: 14px; top: 12px; color: var(--gris); font-size: .85rem; pointer-events: none; }
 .boutons { position: absolute; right: 12px; bottom: 12px; display: flex; gap: 6px; flex-wrap: wrap; justify-content: flex-end; }
 .boutons button { background: rgba(14,14,14,.85); }
+.tPts { display: flex; align-items: center; gap: 8px; background: rgba(14,14,14,.85); border: 1px solid var(--ligne); border-radius: 10px; padding: 4px 12px; font-size: .9rem; color: var(--gris); }
+.tPts input { width: 110px; accent-color: var(--orange); }
 .jauges { display: flex; gap: 32px; margin-top: 16px; flex-wrap: wrap; }
 .jauges b { display: block; font-size: 1.8rem; color: var(--orange); font-weight: 600; }
 .jauges span { color: var(--gris); font-size: .9rem; }
