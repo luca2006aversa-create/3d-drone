@@ -1,5 +1,5 @@
 // Visionneuse de nuage de points (lecture seule) : souris et tactile, rotation automatique.
-// Les points sont en mètres locaux (Est, Nord, Haut) : aucune latitude ni longitude.
+// Les points sont en mètres (Est, Nord, Haut).
 import * as THREE from './lib/three.module.js';
 
 const toile = document.getElementById('vue3d');
