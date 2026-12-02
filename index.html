@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Luca · rendus et scans 3D</title>
+<title>Luca · scans 3D</title>
 <meta name="robots" content="noindex">
 <link rel="stylesheet" href="style.css">
 </head>
@@ -11,20 +11,20 @@
 <header>
   <div>
     <h1>Luca</h1>
-    <p class="sous" data-t="sous">Mes rendus et mes scans 3D</p>
+    <p class="sous" data-t="sous">Mes essais de scan 3D au drone</p>
   </div>
   <div class="langues"><button data-l="fr" class="on">FR</button><button data-l="it">IT</button></div>
 </header>
 
 <nav>
   <a href="#scans" data-t="nScans">Scans 3D</a>
-  <a href="#rendus" data-t="nRendus">Rendus</a>
-  <a href="#cartes" data-t="nCartes">Cartes</a>
+  <a href="#rendus" data-t="nRendus">Vues 3D</a>
 </nav>
 
 <main>
   <section id="scans">
     <h2 data-t="nScans">Scans 3D</h2>
+    <h3 data-t="titreJardin">Maison Claude et Patricia</h3>
     <p class="texte" data-t="scanTexte">Le jardin, filmé par mon drone puis reconstruit en 3D : chaque point est un petit morceau de photo.</p>
     <div class="scene">
       <canvas id="vue3d"></canvas>
@@ -44,16 +44,9 @@
   </section>
 
   <section id="rendus">
-    <h2 data-t="nRendus">Rendus</h2>
-    <p class="texte" data-t="rendusTexte">Des images calculées sur l'ordinateur, à partir d'une maquette 3D.</p>
+    <h2 data-t="nRendus">Vues 3D</h2>
+    <p class="texte" data-t="rendusTexte">La maison de Claude et Patricia, vue sous plusieurs angles dans le scan 3D.</p>
     <div class="grille" id="gRendus"></div>
-  </section>
-
-  <section id="cartes">
-    <h2 data-t="nCartes">Cartes</h2>
-    <p class="texte" data-t="cartesTexte">Des cartes faites pour mes cours : Hanoï et Rouen.</p>
-    <video controls preload="metadata" playsinline src="images/cartes-3d-rouen-16x9.mp4"></video>
-    <div class="grille hautes" id="gCartes"></div>
   </section>
 </main>
 

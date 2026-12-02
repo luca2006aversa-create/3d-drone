@@ -44,3 +44,4 @@ footer { color: var(--gris); text-align: center; padding: 40px 24px; font-size: 
 #boite img { max-width: 100%; max-height: 86vh; border-radius: 8px; }
 #boite p { color: var(--gris); }
 @media (max-width: 600px) { body { font-size: 16px; } h1 { font-size: 2rem; } header { padding-top: 24px; } .scene { height: 60vh; } }
+h3{font-size:1.25rem;margin:8px 0 4px}
